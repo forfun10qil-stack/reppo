@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Солнечная система квеста</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #000015 60%, #020010);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .system {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .planet:hover {
+            transform: scale(1.2);
+        }
+
+        .sun {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ffea00, #ff9900);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .earth {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, #3af, #005);
+            top: 40%;
+            left: 65%;
+        }
+
+        .mars {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #f66, #800);
+            top: 60%;
+            left: 30%;
+        }
+
+        .collected {
+            box-shadow: 0 0 25px 10px limegreen;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🌌 Солнечная система квеста</h1>
+    <div class="system">
+        <div class="planet sun"></div>
+        <div class="planet earth" onclick="openPlanet('earth')"></div>
+        <div class="planet mars" onclick="openPlanet('mars')"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

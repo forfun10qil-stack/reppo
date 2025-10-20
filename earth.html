@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Планета Земля</title>
+</head>
+
+<body style="font-family: sans-serif; background: #001; color: white; text-align: center;">
+    <h2>🌍 Планета Земля — ответь на 3 вопроса!</h2>
+
+    <form id="quiz-form">
+        <input type="hidden" name="planet" value="earth">
+
+        <p>1️⃣ Какая часть света включает Европу и Азию?</p>
+        <input type="text" name="q1" required><br>
+
+        <p>2️⃣ Какая планета третья от Солнца?</p>
+        <input type="text" name="q2" required><br>
+
+        <p>3️⃣ Сколько континентов на Земле?</p>
+        <input type="text" name="q3" required><br><br>
+
+        <button type="submit">Отправить ответы</button>
+    </form>
+
+    <script>
+        const planetName = "earth";
+
+        document.getElementById("quiz-form").addEventListener("submit", e => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+
+            fetch("https://script.google.com/macros/s/AKfycbyl90a72sveSy3tizz91JPZxie1Rauei0go0WHYsKpqq2J-Nb5SrTmmU7yORWr8hn5s/exec", {
+                method: "POST",
+                body: formData
+            })
+                .then(() => {
+                    alert("Ответы отправлены! 🌍");
+                    // Сохраняем прогресс
+                    localStorage.setItem(planetName, "collected");
+                    // Возврат в солнечную систему
+                    window.location.href = "index.html?collected=" + planetName;
+                })
+                .catch(err => alert("Ошибка: " + err));
+        });
+    </script>
+</body>
+
+</html>
